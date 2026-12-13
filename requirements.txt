@@ -1,2 +1,2 @@
 Flask
-huggingface_hub
+huggingface_hubpython-dotenv
