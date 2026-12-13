@@ -1,0 +1,278 @@
+/* ===== 1. Global Styles ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #237a50;
+    --dark-green: #123b2b;
+    --light-green: #eaf5ed;
+    --background: #f7faf6;
+    --text: #24352b;
+    --muted: #6b7c70;
+    --white: #ffffff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+
+/* ===== 2. Navigation Bar ===== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background: var(--white);
+    border-bottom: 1px solid #e3ebe3;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--dark-green);
+    text-decoration: none;
+}
+
+.nav-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+
+/* ===== 3. Main Container ===== */
+
+.container {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+
+/* ===== 4. Hero Section ===== */
+
+.hero {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 8vw, 3.5rem);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    color: var(--dark-green);
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.intro {
+    max-width: 520px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 1rem;
+}
+
+
+/* ===== 5. Identification Card ===== */
+
+.identify-card {
+    background: var(--white);
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #e2ebe2;
+    box-shadow: 0 8px 30px rgba(18, 59, 43, 0.06);
+}
+
+.identify-card h2,
+.results-card h2 {
+    color: var(--dark-green);
+    font-size: 1.45rem;
+    margin-bottom: 6px;
+}
+
+.description {
+    color: var(--muted);
+    margin-bottom: 24px;
+    font-size: 0.93rem;
+}
+
+
+/* ===== 6. Form Elements ===== */
+
+form label {
+    display: block;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin: 18px 0 8px;
+}
+
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccd9ce;
+    border-radius: 10px;
+    background: #fcfefc;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+select {
+    min-height: 48px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 125px;
+}
+
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(35, 122, 80, 0.12);
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: 8px;
+}
+
+
+/* ===== 7. Identify Button ===== */
+
+button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: var(--dark-green);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:focus-visible {
+    outline: 3px solid #91cba6;
+    outline-offset: 3px;
+}
+
+button span {
+    margin-left: 6px;
+}
+
+
+/* ===== 8. Results Card ===== */
+
+.results-card {
+    margin-top: 24px;
+    padding: 24px;
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid #dce8dd;
+    overflow-wrap: anywhere;
+}
+
+.results-card[hidden] {
+    display: none;
+}
+
+
+/* ===== 9. Outdoor Reminder ===== */
+
+.nature-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: 24px;
+    padding: 22px;
+    background: var(--light-green);
+    border-radius: 14px;
+}
+
+.tip-icon {
+    font-size: 2rem;
+}
+
+.nature-tip h3 {
+    color: var(--dark-green);
+    margin-bottom: 5px;
+}
+
+.nature-tip p {
+    color: #506b58;
+    font-size: 0.9rem;
+}
+
+
+/* ===== 10. Footer ===== */
+
+footer {
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+
+/* ===== 11. Mobile Responsiveness ===== */
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 16px 5%;
+    }
+
+    .nav-label {
+        font-size: 0.72rem;
+    }
+
+    .container {
+        padding: 30px 15px;
+    }
+
+    .identify-card {
+        padding: 20px;
+    }
+
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+
+    .nature-tip {
+        padding: 16px;
+    }
+}
