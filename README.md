@@ -22,7 +22,8 @@ The project aims to make nature learning more accessible through technology whil
 - HTML5
 - CSS3
 - JavaScript
-- Hugging Face InferenceClient
+- Google Gemini API (gemini-3.8-flash)
+- Requests
 
 🚀 Getting Started
 
@@ -31,7 +32,7 @@ Prerequisites
 - Python 3
 - pip
 - Internet access for AI inference
-- A Hugging Face token with the required inference access, if using the configured provider
+- A free Gemini API key from Google AI Studio (aistudio.google.com/apikey)
 
 Installation
 
@@ -41,11 +42,11 @@ Installation
    
    pip install -r requirements.txt
 
-3. Create a private configuration file named "hf_config.py" in the project root:
+3. Create a private ".env" file in the project root:
    
-   HF_TOKEN = "YOUR_HUGGING_FACE_TOKEN"
+   GEMINI_API_KEY=your_key_here
 
-4. Replace the placeholder with your own token. Never publish your token or commit "hf_config.py" to GitHub.
+4. Never publish your key or commit ".env" to GitHub. On Render, add GEMINI_API_KEY under Environment Variables.
 
 5. Start the application:
    
@@ -58,6 +59,7 @@ Installation
 AI_Nature_Guide/
 ├── app.py
 ├── hf_config.py
+├── Procfile
 ├── requirements.txt
 ├── .gitignore
 ├── README.md
