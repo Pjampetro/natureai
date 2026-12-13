@@ -1,2 +1,4 @@
 Flask
-huggingface_hubpython-dotenv
+huggingface_hub
+python-dotenv
+gunicorn
