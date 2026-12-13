@@ -1,13 +1,9 @@
-from huggingface_hub import InferenceClient
-from hf_config import HF_TOKEN
+import requests
+from hf_config import GEMINI_API_KEY
 
 from flask import Flask, render_template, request, jsonify
 
 app = Flask(__name__)
-client = InferenceClient(
-    model="Qwen/Qwen3-4B-Instruct-2507",
-    token=HF_TOKEN
-)
 
 
 # 1. Home page
@@ -76,18 +72,17 @@ Keep the answer concise and easy to understand.
 """
 
     try:
-        completion = client.chat.completions.create(
-            messages=[
-                {
-                    "role": "user",
-                    "content": prompt
-                }
-            ],
-            max_tokens=350,
-            temperature=0.4
+        resp = requests.post(
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+            headers={"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"},
+            json={
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"maxOutputTokens": 2000, "temperature": 0.4}
+            },
+            timeout=30
         )
-
-        answer = completion.choices[0].message.content
+        resp.raise_for_status()
+        answer = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
 
         return jsonify({
             "title": "Your Nature Discovery",
