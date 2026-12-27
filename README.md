@@ -52,7 +52,7 @@ Installation
    
    python app.py
 
-6. Open "http://127.0.0.1:5000" in your browser.
+6. Open "https://natureai.onrender.com" in your browser.
 
 📁 Project Structure
 
